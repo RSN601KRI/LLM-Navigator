@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>LLM Navigator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h1>LLM Navigator</h1>
+        <p>Hardware-aware LLM recommendation and configuration for AMD devices</p>
+      </div>
+      <button id="btn-logout" class="btn">Log Out</button>
+    </header>
+    <main class="content">
+      <section class="section" id="section-scan">
+        <h2>1. Hardware Scan</h2>
+        <p class="flow-hint">Detect GPU, VRAM, ROCm, and system specs for AMD compatibility.</p>
+        <button id="btn-scan" class="btn btn-primary">Scan Hardware</button>
+        <div id="hw-output" style="margin-top:16px"></div>
+      </section>
+      <section class="section" id="section-recommend">
+        <h2>2. Recommended Models</h2>
+        <p class="flow-hint">Get models ranked by your hardware. Curated AMD-verified models + live Hugging Face results.</p>
+        <button id="btn-recommend" class="btn" disabled>Get Recommendations</button>
+        <div id="rec-output" style="margin-top:16px"></div>
+      </section>
+      <section class="section" id="section-exa">
+        <h2>2b. Exa Search (optional)</h2>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin:0 0 12px">Search for AMD-compatible models and ROCm guides. Requires EXA_API_KEY in .env</p>
+        <button id="btn-exa-status" class="btn">Check Exa</button>
+        <button id="btn-exa-search" class="btn" disabled>Search Models</button>
+        <div id="exa-output" style="margin-top:16px"></div>
+      </section>
+      <section class="section" id="section-config">
+        <h2>3. Config Preview</h2>
+        <p class="flow-hint">Select a model above, then generate launch config and shell script.</p>
+        <button id="btn-config" class="btn" disabled>Generate Config</button>
+        <div id="config-output" style="margin-top:16px"></div>
+      </section>
+      <section class="section" id="section-run">
+        <h2>4. Run Model</h2>
+        <p class="flow-hint">Writes the script to disk and runs it. Requires llama.cpp + model file in scripts folder.</p>
+        <button id="btn-run" class="btn" disabled>Run Model</button>
+        <div class="log-panel" id="log-output" style="margin-top:16px"></div>
+      </section>
+      <section class="section" id="section-chat">
+        <h2>5. Chat (Exa + Groq)</h2>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin:0 0 12px">Ask a question. Exa searches for context, Groq returns a fast answer.</p>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-row" style="display:flex;gap:8px;margin-top:12px">
+          <input type="text" id="chat-input" class="chat-input" placeholder="e.g. How do I run Mistral on AMD ROCm?" style="flex:1;padding:10px;font-family:inherit;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text)" />
+          <button id="btn-chat-send" class="btn btn-primary">Send</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
